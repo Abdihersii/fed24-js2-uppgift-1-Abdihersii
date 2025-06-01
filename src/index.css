@@ -1,68 +1,359 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+/* ===========================
+   :root - Färger och variabler
+   =========================== */
+   :root {
+    --primary-color: #c5e1a5;
+    --secondary-color: #81c784;
+    --text-color: #2e7d32;
+    --bg-dark: #a5d6a7;
+    --bg-light: #dcedc8;
+    --link-color: #4caf50;
+    --hover-color: #81c784;
   }
-  a:hover {
-    color: #747bff;
+  
+  /* ===========================
+     Body och bakgrund
+     =========================== */
+  body {
+    background-color: var(--bg-light);
+    background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+    background-repeat: repeat;
+    background-size: auto;
+    color: var(--primary-color);
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
   }
-  button {
-    background-color: #f9f9f9;
+  
+  /* ===========================
+     Rubriker (h1, h2, h3)
+     =========================== */
+  h1, h2, h3 {
+    text-transform: uppercase;
+    text-shadow: 0 0 8px var(--primary-color), 0 0 12px var(--secondary-color);
+    font-weight: 700;
+    letter-spacing: 2px;
   }
+  
+  /* ===========================
+     Text och länkar
+     =========================== */
+  p, li {
+    color: var(--text-color);
+    font-size: 1.1rem;
+    text-shadow: 0 0 3px var(--secondary-color);
+    line-height: 1.6;
+  }
+  
+  a {
+    color: var(--link-color);
+    text-decoration: none;
+    transition: 0.3s ease;
+  }
+  
+  a:hover,
+  a:focus {
+    color: var(--hover-color);
+    text-shadow: 0 0 10px var(--hover-color), 0 0 20px #a5d6a7;
+    outline: none;
+  }
+  
+  /* ===========================
+     Container och layout
+     =========================== */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 12px;
+    box-shadow: 0 0 15px var(--primary-color);
+    border: 1px solid var(--primary-color); /* Lägg till border här om du vill */
+  }
+  
+  /* ===========================
+     Dark Mode
+     =========================== */
+  
+/* Dark Mode */
+.dark-mode {
+  --primary-color: #8b0000;
+  --secondary-color: #b22222;
+  --text-color: #ff9900;
+  --bg-dark: #474747;
+  --bg-light: #969696;
+  --link-color: #ff6347;
+  --hover-color: #ff0000;
+  --bg-container: rgba(50, 0, 0, 0.85);
+  --bg-card: #440000;
+  --bg-footer: #220000;
+  --border-color-container: black;
+  --border-color-card: var(--primary-color);
+  --border-radius: 14px;
+  --box-shadow-primary: 0 0 25px var(--primary-color), 0 0 40px var(--secondary-color) inset;
+  --box-shadow-card: 0 0 18px var(--primary-color);
+  --box-shadow-footer: 0 -2px 10px var(--primary-color) inset;
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
+ .dark-mode {
+  background-color: #000;
+  background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+  animation: starScroll 60s linear infinite;
+ }
+ 
+.dark-mode .container {
+  background: var(--bg-container);
+  box-shadow: var(--box-shadow-primary);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color-container);
+  transition: inherit;
+}
+
+.dark-mode nav {
+  background-color: #440000;
+  border-bottom: 2px solid var(--primary-color);
+  color: var(--primary-color);
+  box-shadow: 0 0 12px var(--primary-color) inset;
+  transition: inherit;
+}
+
+.dark-mode .card {
+  background-color: var(--bg-card);
+  color: var(--primary-color);
+  box-shadow: var(--box-shadow-card);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color-card);
+  transition: inherit;
+}
+
+.dark-mode .starwars-footer {
+  background-color: var(--bg-footer);
+  color: var(--primary-color);
+  border-top-color: var(--primary-color);
+  box-shadow: var(--box-shadow-footer);
+  transition: inherit;
+}
+
+.dark-mode .crawl {
+  color: #ff4500;
+  text-shadow: 0 0 15px #ff4500, 0 0 30px var(--primary-color);
+  font-weight: 600;
+  transition: inherit;
+}
+  
+  /* ===========================
+     Nav
+     =========================== */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem;
+    background-color: #c8e6c9;
+    border-bottom: 2px solid var(--primary-color);
+  }
+  
+  nav a {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--text-color);
+    margin: 0 1rem; 
+  }
+  
+  /* ===========================
+     Animation - Star background
+     =========================== */
+  @keyframes starScroll {
+    from { background-position: 0 0; }
+    to { background-position: 0 1000px; }
+  }
+  
+  .star-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+    opacity: 0.2;
+    z-index: -1;
+    animation: starScroll 60s linear infinite;
+  }
+  
+  @media (prefers-reduced-motion) {
+    .star-background {
+      animation: none;
+    }
+  }
+  
+  /* ===========================
+     Knappar
+     =========================== */
+  button,
+  .btn {
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary-color);
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 10px var(--primary-color);
+    transition: all 0.3s ease;
+  }
+  
+  button:hover,
+  button:focus,
+  .btn:hover,
+  .btn:focus {
+    transform: scale(1.05);
+    background: var(--secondary-color);
+    box-shadow: 0 0 20px var(--secondary-color), 0 0 30px var(--secondary-color);
+    outline: none;
+  }
+  
+
+  .btn-sci-fi {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .btn-sci-fi::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+    z-index: 0;
+  }
+  
+  .btn-sci-fi:hover::before,
+  .btn-sci-fi:focus::before {
+    transform: scaleX(1);
+  }
+  
+  .btn-sci-fi span {
+    position: relative;
+    z-index: 1;
+  }
+  
+  /* ===========================
+     Fade-in animation
+     =========================== */
+  .fade-in {
+    opacity: 0;
+    animation: fadeIn 1.5s ease-out forwards;
+  }
+  
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+    }
+  }
+  
+  /* ===========================
+     Glow box
+     =========================== */
+  .glow-box {
+    border: 2px solid var(--primary-color);
+    padding: 1rem;
+    margin: 1rem 0;
+    border-radius: 10px;
+    box-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color) inset;
+    background-color: rgba(255, 255, 255, 0.6);
+  }
+  
+  /* ===========================
+     Crawl - Star Wars scroll
+     =========================== */
+  .crawl-container {
+    perspective: 400px;
+    overflow: hidden;
+    height: 300px;
+  }
+  
+  .crawl {
+    font-size: 1.4rem;
+    transform-origin: 50% 100%;
+    animation: crawlAnim 30s linear infinite;
+    color: var(--primary-color);
+    text-align: center;
+    max-width: 600px;
+    margin: auto;
+  }
+  
+  @keyframes crawlAnim {
+    0% {
+      transform: rotateX(25deg) translateY(100%);
+    }
+    100% {
+      transform: rotateX(25deg) translateY(-300%);
+    }
+  }
+  
+  @media (prefers-reduced-motion) {
+    .crawl {
+      animation: none;
+      transform: none;
+    }
+  }
+  
+  /* ===========================
+     Footer
+     =========================== */
+  .starwars-footer {
+    background-color: rgba(255, 255, 255, 0.8);
+    color: var(--primary-color);
+    text-shadow: 0 0 5px var(--primary-color);
+    border-top: 2px solid var(--primary-color);
+    padding: 1rem;
+    text-align: center;
+  }
+  
+  /* ===========================
+     Responsiv design
+     =========================== */
+  @media (max-width: 768px) {
+    .container {
+      padding: 1rem;
+    }
+  
+    h1 {
+      font-size: 2rem;
+    }
+  
+    nav {
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+  
+    .crawl-container {
+      height: 200px;
+    }
+  
+    .crawl {
+      font-size: 1rem;
+    }
+  
+    button, .btn {
+      width: 100%;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    body {
+      font-size: 0.9rem;
+    }
+  
+    h1 {
+      font-size: 1.5rem;
+    }
+  
+    .container {
+      padding: 0.5rem;
+    }
+  }
