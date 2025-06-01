@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import { getFilm } from '../services/swapiService';
-import { type FilmDetails } from '../types/film'; // 
+import { type FilmDetails} from '../types/film'; 
 
 export default function FilmDetails() {
   const { id } = useParams<{ id: string }>();
@@ -54,7 +54,7 @@ export default function FilmDetails() {
   return (
     <div className="container my-5">
       <button className="btn btn-outline-secondary mb-3" onClick={() => navigate(-1)}>⬅️ Tillbaka</button>
-
+  
       <div className="card shadow-lg">
         <div className="row g-0">
           <div className="col-md-4">
@@ -74,10 +74,20 @@ export default function FilmDetails() {
                 <strong>Release Date:</strong> {film.release_date}
               </p>
               <p>{film.opening_crawl}</p>
+              <div className="mt-4">
+                <h3>Karaktärer</h3>
+                <ul>
+                  {film.characters.map((char) => (
+                    <li key={char.id}>
+                      <Link to={`/people/${char.id}`}>{char.name}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+  
             </div>
           </div>
         </div>
       </div>
     </div>
-  );
-}
+  );}

@@ -1,7 +1,5 @@
-// src/pages/PersonDetails.tsx
-
 import { useEffect, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import { getPerson } from '../services/swapiService';
 import type { PersonDetails as PersonDetailsType } from '../types/people';
 
@@ -17,7 +15,6 @@ export default function PersonDetails() {
     const fetchPerson = async () => {
       setLoading(true);
       setError(false);
-
       try {
         if (!id) throw new Error('ID saknas');
         const data = await getPerson(id);
@@ -78,7 +75,16 @@ export default function PersonDetails() {
                 <strong>Ögonfärg:</strong> {person.eye_color}
               </p>
               <hr />
-              <p><strong>🎬 Antal filmer:</strong> {person.films_count}</p>
+              <div>
+                <strong>🎬 Filmer:</strong>
+                <ul>
+                  {person.films.map((film) => (
+                    <li key={film.id}>
+                      <Link to={`/films/${film.id}`}>{film.title}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </div>

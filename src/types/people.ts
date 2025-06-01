@@ -1,3 +1,4 @@
+import type { FilmListItem } from "./film";
 
 export interface BasePerson {
     name: string;
@@ -12,10 +13,10 @@ export interface BasePerson {
     id: number;
   }
   
-  // Typ för (PersonDetails)
+  // Typ för detaljerad person
   export interface PersonDetails extends BasePerson {
     height: string;
     mass: string;
     skin_color: string;
-    films_count: number;
+    films: FilmListItem[]; 
   }
