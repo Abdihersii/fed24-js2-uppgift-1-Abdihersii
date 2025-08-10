@@ -3,18 +3,29 @@
     "target": "ES2022",
     "lib": ["ES2023"],
     "module": "ESNext",
-    "skipLibCheck": true,
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
+
     "noEmit": true,
-    "strict": true,
+
+    "strict": true,               // Viktigt - aktiverar noImplicitAny, strictNullChecks m.fl.
+    "noImplicitAny": true,        // Extra säkerhet
+    "strictNullChecks": true,     // Viktigt för null-säkerhet
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
+
     "incremental": true,
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo"
   },
-  "include": ["vite.config.ts"]
+  "include": [
+    "src/**/*",        // Viktigt: inkludera all kod under src (byt till din kodmapp)
+    "vite.config.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
 }
