@@ -1,17 +1,10 @@
 // src/services/swapiService.ts
 import axios from 'axios';
 import type { PersonListItem, PersonDetails } from '../types/people';
-import type { FilmListItem, FilmDetails } from '../types/film';
+import type { FilmDetails, FilmSummary } from '../types/film';
+import type { SwapiListResponse } from '../types/swapi';
 
 const BASE_URL = 'https://swapi.thehiveresistance.com/api';
-
-// Generisk typ för listor
-interface SwapiListResponse<T> {
-  count: number;
-  next: string | null;
-  previous: string | null;
-  results: T[];
-}
 
 // Hämta lista med personer
 export async function getPeople(url = `${BASE_URL}/people/`) {
@@ -27,7 +20,7 @@ export async function getPerson(id: string) {
 
 // Hämta lista med filmer
 export async function getFilms(url = `${BASE_URL}/films/`) {
-  const res = await axios.get<SwapiListResponse<FilmListItem>>(url);
+  const res = await axios.get<SwapiListResponse<FilmSummary>>(url);
   return res.data;
 }
 

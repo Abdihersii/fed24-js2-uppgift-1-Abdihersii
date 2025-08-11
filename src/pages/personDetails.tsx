@@ -19,14 +19,14 @@ export default function PersonDetails() {
         if (!id) throw new Error('ID saknas');
         const data = await getPerson(id);
         setPerson(data);
-      } catch (err) {
+      } catch (err: unknown) {
         console.error('Fel vid hämtning av person:', err);
         setError(true);
       } finally {
         setLoading(false);
       }
     };
-
+  
     fetchPerson();
   }, [id]);
 

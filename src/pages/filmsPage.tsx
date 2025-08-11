@@ -17,16 +17,16 @@ export default function FilmPage() {
     try {
       const data = await getFilms(url);
       console.log("getFilms response:", data);
-
+  
       if (!data || !Array.isArray(data.data)) {
         throw new Error('Felaktig datastruktur');
       }
-
+  
       setFilms(data.data);
       setNext(data.next_page_url);
       setPrevious(data.prev_page_url);
-    } catch (err) {
-      console.error(err);
+    } catch (err: unknown) {
+      console.error('Fel vid hämtning av filmer:', err);
       setError(true);
       setFilms([]);
     } finally {

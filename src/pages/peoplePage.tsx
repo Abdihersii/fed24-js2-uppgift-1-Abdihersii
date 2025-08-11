@@ -17,16 +17,16 @@ export default function PeoplePage() {
     try {
       const data = await getPeople(url);
       console.log("getPeople response:", data);
-
+  
       if (!data || !Array.isArray(data.data)) {
         throw new Error('Felaktig datastruktur');
       }
-
+  
       setPeople(data.data);
       setNext(data.next_page_url);
       setPrevious(data.prev_page_url);
-    } catch (err) {
-      console.error(err);
+    } catch (err: unknown) {
+      console.error('Fel vid hämtning av personer:', err);
       setError(true);
       setPeople([]);
     } finally {

@@ -21,7 +21,7 @@ export default function FilmDetails() {
         } else {
           setError(true);
         }
-      } catch (err) {
+      } catch (err: unknown) {
         console.error('Fel vid hämtning av film:', err);
         setError(true);
       } finally {
