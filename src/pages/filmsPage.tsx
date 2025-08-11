@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { getFilms } from '../services/swapiService';
 import Pagination from '../components/pagination';
-import { Link } from 'react-router-dom';
-import { type FilmSummary } from '../types/film';
+import FilmCard from '../components/FilmCard';
+import type { FilmSummary } from '../types/film';
 
 export default function FilmPage() {
   const [films, setFilms] = useState<FilmSummary[]>([]);
@@ -45,34 +45,9 @@ export default function FilmPage() {
     <div className="container my-4">
       <h2 className="mb-4 text-center">Star Wars-filmer</h2>
       <div className="row">
-        {films.map((film) => {
-          const imageSrc = film.image_url;
-
-          return (
-            <div className="col-md-4 mb-4" key={film.id}>
-              <div className="card h-100 shadow">
-                <img
-                  src={imageSrc}
-                  alt={film.title}
-                  className="card-img-top"
-                  style={{ height: "300px", objectFit: "cover" }}
-                />
-                <div className="card-body d-flex flex-column">
-                  <h5 className="card-title">{film.title}</h5>
-                  <p className="card-text">
-                    <strong>Regissör:</strong> {film.director}<br />
-                    <strong>Premiärdatum:</strong> {film.release_date}
-                  </p>
-                  <div className="mt-auto">
-                    <Link to={`/films/${film.id}`} className="btn btn-primary w-100">
-                      Visa mer
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          );
-        })}
+        {films.map(film => (
+          <FilmCard key={film.id} film={film} />
+        ))}
       </div>
       <Pagination next={next} previous={previous} onChangePage={fetchFilms} />
     </div>
