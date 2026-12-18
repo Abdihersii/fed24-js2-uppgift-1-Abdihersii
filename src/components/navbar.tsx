@@ -18,7 +18,7 @@ export default function Navbar({ darkMode, toggleDarkMode }: NavbarProps) {
       <div className="container-fluid">
         {/* Logga centrerad på små skärmar, vänster på större */}
         <Link to="/" className="navbar-brand fw-bold mx-auto mx-lg-0">
-          ⭐ Star Wars Encyclopedia
+          Star Wars Encyclopedia
         </Link>
 
         {/* Hamburgarknapp */}
@@ -38,17 +38,17 @@ export default function Navbar({ darkMode, toggleDarkMode }: NavbarProps) {
           <ul className="navbar-nav mb-2 mb-lg-0 gap-3">
             <li className="nav-item">
               <Link to="/" className="nav-link" onClick={() => setIsOpen(false)}>
-                🏠 Home
+                Home
               </Link>
             </li>
             <li className="nav-item">
               <Link to="/people" className="nav-link" onClick={() => setIsOpen(false)}>
-                🧑‍🚀 People
+                People
               </Link>
             </li>
             <li className="nav-item">
               <Link to="/films" className="nav-link" onClick={() => setIsOpen(false)}>
-                🎬 Films
+                Films
               </Link>
             </li>
             <li className="nav-item d-flex align-items-center">
@@ -61,7 +61,7 @@ export default function Navbar({ darkMode, toggleDarkMode }: NavbarProps) {
                 style={{ whiteSpace: 'nowrap' }}
                 aria-label="Toggle light and dark mode"
               >
-                {darkMode ? '🌞' : '🌙'}
+                {darkMode ? 'Light mode' : 'Dark mode'}
               </button>
             </li>
           </ul>
