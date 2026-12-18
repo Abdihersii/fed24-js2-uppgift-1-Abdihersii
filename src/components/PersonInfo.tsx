@@ -34,7 +34,7 @@ export default function PersonInfo({ person, onBack }: Props) {
               </p>
               <hr />
               <div>
-                <strong>🎬 Filmer:</strong>
+                <strong>Filmer:</strong>
                 <ul>
                   {person.films.map(film => (
                     <li key={film.id}>
