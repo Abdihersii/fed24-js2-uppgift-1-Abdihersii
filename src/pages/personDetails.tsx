@@ -50,7 +50,7 @@ export default function PersonDetails() {
       <div className="text-center mt-5">
         <p className="text-danger fs-4">Kunde inte ladda personen. Försök igen senare.</p>
         <button className="btn btn-outline-secondary mt-2" onClick={() => navigate(-1)}>
-          ⬅️ Tillbaka
+          Tillbaka
         </button>
       </div>
     );

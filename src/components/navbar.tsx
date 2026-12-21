@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface NavbarProps {
   darkMode: boolean;
@@ -8,6 +8,21 @@ interface NavbarProps {
 
 export default function Navbar({ darkMode, toggleDarkMode }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const toggleButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+        toggleButtonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen]);
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
@@ -18,16 +33,17 @@ export default function Navbar({ darkMode, toggleDarkMode }: NavbarProps) {
       <div className="container-fluid">
         {/* Logga centrerad på små skärmar, vänster på större */}
         <Link to="/" className="navbar-brand fw-bold mx-auto mx-lg-0">
-          ⭐ Star Wars Encyclopedia
+          Star Wars Encyclopedia
         </Link>
 
         {/* Hamburgarknapp */}
         <button
+          ref={toggleButtonRef}
           className="navbar-toggler"
           type="button"
           aria-controls="navbarSupportedContent"
           aria-expanded={isOpen}
-          aria-label="Toggle navigation"
+          aria-label={isOpen ? 'Close navigation' : 'Open navigation'}
           onClick={toggleMenu}
         >
           <span className="navbar-toggler-icon"></span>
@@ -38,17 +54,17 @@ export default function Navbar({ darkMode, toggleDarkMode }: NavbarProps) {
           <ul className="navbar-nav mb-2 mb-lg-0 gap-3">
             <li className="nav-item">
               <Link to="/" className="nav-link" onClick={() => setIsOpen(false)}>
-                🏠 Home
+                Home
               </Link>
             </li>
             <li className="nav-item">
               <Link to="/people" className="nav-link" onClick={() => setIsOpen(false)}>
-                🧑‍🚀 People
+                People
               </Link>
             </li>
             <li className="nav-item">
               <Link to="/films" className="nav-link" onClick={() => setIsOpen(false)}>
-                🎬 Films
+                Films
               </Link>
             </li>
             <li className="nav-item d-flex align-items-center">
@@ -59,9 +75,10 @@ export default function Navbar({ darkMode, toggleDarkMode }: NavbarProps) {
                 }}
                 className={`btn ${darkMode ? 'btn-outline-light' : 'btn-outline-dark'}`}
                 style={{ whiteSpace: 'nowrap' }}
-                aria-label="Toggle light and dark mode"
+                aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+                aria-pressed={darkMode}
               >
-                {darkMode ? '🌞' : '🌙'}
+                {darkMode ? 'Light mode' : 'Dark mode'}
               </button>
             </li>
           </ul>
