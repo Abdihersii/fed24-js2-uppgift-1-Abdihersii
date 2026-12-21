@@ -2,13 +2,13 @@
    :root - Färger och variabler
    =========================== */
    :root {
-    --primary-color: #c5e1a5;
+    --primary-color: #234d34;
     --secondary-color: #81c784;
     --text-color: #2e7d32;
     --bg-dark: #a5d6a7;
     --bg-light: #dcedc8;
-    --link-color: #4caf50;
-    --hover-color: #81c784;
+    --link-color: #17653b;
+    --hover-color: #277448;
   }
   
   /* ===========================
@@ -52,11 +52,9 @@
     transition: 0.3s ease;
   }
   
-  a:hover,
-  a:focus {
+  a:hover {
     color: var(--hover-color);
     text-shadow: 0 0 10px var(--hover-color), 0 0 20px #a5d6a7;
-    outline: none;
   }
   
   /* ===========================
@@ -78,17 +76,17 @@
   
 /* Dark Mode */
 .dark-mode {
-  --primary-color: #8b0000;
-  --secondary-color: #b22222;
-  --text-color: #ff9900;
-  --bg-dark: #474747;
-  --bg-light: #969696;
-  --link-color: #ff6347;
-  --hover-color: #ff0000;
-  --bg-container: rgba(50, 0, 0, 0.85);
-  --bg-card: #440000;
-  --bg-footer: #220000;
-  --border-color-container: black;
+  --primary-color: #ef6a62;
+  --secondary-color: #ff9a76;
+  --text-color: #f2e9e9;
+  --bg-dark: #1b1720;
+  --bg-light: #111820;
+  --link-color: #ffb4a1;
+  --hover-color: #ffd0c4;
+  --bg-container: rgba(35, 24, 28, 0.94);
+  --bg-card: #2b2024;
+  --bg-footer: #20171c;
+  --border-color-container: #6a3034;
   --border-color-card: var(--primary-color);
   --border-radius: 14px;
   --box-shadow-primary: 0 0 25px var(--primary-color), 0 0 40px var(--secondary-color) inset;
@@ -97,7 +95,7 @@
   transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
  .dark-mode {
-  background-color: #000;
+  background-color: var(--bg-light);
   background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
   animation: starScroll 60s linear infinite;
  }
@@ -195,21 +193,21 @@
     border: none;
     border-radius: 8px;
     background: var(--primary-color);
-    color: #000;
+    color: var(--bg-light);
     font-weight: bold;
     cursor: pointer;
     box-shadow: 0 0 10px var(--primary-color);
-    transition: all 0.3s ease;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
   }
   
   button:hover,
-  button:focus,
+  button:focus-visible,
   .btn:hover,
-  .btn:focus {
+  .btn:focus-visible {
     transform: scale(1.05);
     background: var(--secondary-color);
+    color: #172b1d;
     box-shadow: 0 0 20px var(--secondary-color), 0 0 30px var(--secondary-color);
-    outline: none;
   }
   
 
@@ -357,3 +355,86 @@
       padding: 0.5rem;
     }
   }
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+.dark-mode button:hover,
+.dark-mode button:focus-visible,
+.dark-mode .btn:hover,
+.dark-mode .btn:focus-visible {
+  color: #111820;
+}
+
+body {
+  min-height: 100svh;
+  overflow-x: clip;
+}
+
+.container,
+nav,
+.card,
+.glow-box {
+  min-width: 0;
+}
+
+button,
+.btn {
+  min-height: 2.75rem;
+  white-space: nowrap;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #14532d;
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.dark-mode :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline-color: #ffd1c2;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-variant-numeric: slashed-zero tabular-nums;
+}
+
+@media (max-width: 768px) {
+  nav {
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    margin-inline: 0.35rem;
+    font-size: 1rem;
+  }
+
+  .container {
+    padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .dark-mode,
+  .star-background,
+  .crawl {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -9,7 +9,7 @@ type Props = {
 export default function PersonInfo({ person, onBack }: Props) {
   return (
     <div className="container my-5">
-      <button className="btn btn-outline-secondary mb-3" onClick={onBack}>⬅️ Tillbaka</button>
+      <button className="btn btn-outline-secondary mb-3" onClick={onBack}>Tillbaka</button>
 
       <div className="card shadow-lg">
         <div className="row g-0">
@@ -34,7 +34,7 @@ export default function PersonInfo({ person, onBack }: Props) {
               </p>
               <hr />
               <div>
-                <strong>🎬 Filmer:</strong>
+                <strong>Filmer:</strong>
                 <ul>
                   {person.films.map(film => (
                     <li key={film.id}>

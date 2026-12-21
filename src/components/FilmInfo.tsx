@@ -9,7 +9,7 @@ type Props = {
 export default function FilmInfo({ film, onBack }: Props) {
   return (
     <div className="container my-5">
-      <button className="btn btn-outline-secondary mb-3" onClick={onBack}>⬅️ Tillbaka</button>
+      <button className="btn btn-outline-secondary mb-3" onClick={onBack}>Tillbaka</button>
 
       <div className="card shadow-lg">
         <div className="row g-0">
